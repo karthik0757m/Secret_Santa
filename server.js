@@ -50,9 +50,10 @@ http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       return fs.createReadStream(__dirname + '/index.html').pipe(res);
     }
-    if (req.method === 'GET' && req.url === '/santa.jpeg') {
-      res.writeHead(200, { 'Content-Type': 'image/jpeg' });
-      return fs.createReadStream(__dirname + '/santa.jpeg').pipe(res);
+    const asset = { '/santa.jpeg': 'image/jpeg', '/jingle.mp3': 'audio/mpeg', '/hohoho.mp3': 'audio/mpeg' }[req.url];
+    if (req.method === 'GET' && asset) {
+      res.writeHead(200, { 'Content-Type': asset });
+      return fs.createReadStream(__dirname + req.url).pipe(res);
     }
     if (req.method === 'POST' && req.url === '/start') {
       const { list } = await body(req);
