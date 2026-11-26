@@ -1,0 +1,25 @@
+{
+  "name": "secret_santa",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karthik0757m/Secret_Santa.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/karthik0757m/Secret_Santa/issues"
+  },
+  "homepage": "https://github.com/karthik0757m/Secret_Santa#readme",
+  "dependencies": {
+    "nodemailer": "^10.6.1"
+  }
+}
